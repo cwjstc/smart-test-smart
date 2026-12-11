@@ -37,7 +37,14 @@
   1. 复制一份并改名为 `.zip`，解压；
   2. 取出其中的 `app.yaml`（应用 DSL），重命名为 `workflow.yml`；
   3. 提交前检查文件里是否含 API Key、内部地址、知识库 ID 等敏感信息。
-- **导入兼容性**：`.ifpkg` 只能导入 Dify 1.18+；旧版本请导入解压出来的 `workflow.yml`。
+- **版本兼容性**：
+
+  | 格式 | 最低 Dify 版本 |
+  |---|---|
+  | `.ifpkg` 应用包 | 1.18.0 |
+  | 本仓库的 `workflow.yml`（DSL 0.7.0） | 1.16.0 |
+
+  如果目标环境还是 1.13.x / 1.15.x，需要先升级 Dify；仅修改 YAML 里的 `version` 字段无效。本仓库的 `workflow.yml` 从 1.18+ 的应用包中提取，DSL 版本为 0.7.0。
 - 将文件放到本目录并在目标 Dify 中新建应用 → 导入 → 重新配置模型、知识库和凭据后发布。
 - 当前工作流依赖两个 Marketplace 插件：`langgenius/deepseek` 和 `bowenliang123/md_exporter`，导入时按提示安装。
 

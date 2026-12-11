@@ -845,7 +845,6 @@ workflow:
           output_filename: ''
         plugin_id: bowenliang123/md_exporter
         plugin_unique_identifier: bowenliang123/md_exporter:2.2.0@9f39c2c2c1cd09180e2cc053090adc9886019483f502727467f136712b8b9639
-        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=af5a7a26-cc97-49bf-860c-f491d3074b2a&filename=f0bad95cda1671b4e49f0e05df6122ef9ec5d554e138f128795d11d3806c00ef.svg
         provider_id: bowenliang123/md_exporter/md_exporter
         provider_name: bowenliang123/md_exporter/md_exporter
         provider_type: builtin
@@ -1188,7 +1187,6 @@ workflow:
           output_filename: ''
         plugin_id: bowenliang123/md_exporter
         plugin_unique_identifier: bowenliang123/md_exporter:2.2.0@9f39c2c2c1cd09180e2cc053090adc9886019483f502727467f136712b8b9639
-        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=af5a7a26-cc97-49bf-860c-f491d3074b2a&filename=f0bad95cda1671b4e49f0e05df6122ef9ec5d554e138f128795d11d3806c00ef.svg
         provider_id: bowenliang123/md_exporter/md_exporter
         provider_name: bowenliang123/md_exporter/md_exporter
         provider_type: builtin
@@ -2310,7 +2308,6 @@ workflow:
           output_filename: ''
         plugin_id: bowenliang123/md_exporter
         plugin_unique_identifier: bowenliang123/md_exporter:2.2.0@9f39c2c2c1cd09180e2cc053090adc9886019483f502727467f136712b8b9639
-        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=af5a7a26-cc97-49bf-860c-f491d3074b2a&filename=f0bad95cda1671b4e49f0e05df6122ef9ec5d554e138f128795d11d3806c00ef.svg
         provider_id: bowenliang123/md_exporter/md_exporter
         provider_name: bowenliang123/md_exporter/md_exporter
         provider_type: builtin
