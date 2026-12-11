@@ -128,8 +128,7 @@ smart-test-cloud/
 
 ## API 文档
 
-- [接口简明版](docs/api.md)
-- [接口完整版](docs/api-complete.md)
+- [接口文档](docs/api.md)
 - 基础地址：`http://localhost:8089/api`
 - 认证方式：登录获取 token，请求头传 `Authorization: Bearer <token>` 或 `X-Token`
 
