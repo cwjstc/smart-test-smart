@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xly.casecontroller.mapper.CaseModuleMapper">
+
+    <insert id="insert" parameterType="com.xly.casecontroller.entity.CaseModule" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO case_folder (name, parent_id, sort, created_time)
+        VALUES (#{name}, #{parentId}, #{sort}, #{createdTime})
+    </insert>
+
+    <update id="update" parameterType="com.xly.casecontroller.entity.CaseModule">
+        UPDATE case_folder
+        SET name = #{name},
+            parent_id = #{parentId},
+            sort = #{sort}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM case_folder WHERE id = #{id}
+    </delete>
+
+    <select id="selectAll" resultType="com.xly.casecontroller.entity.CaseModule">
+        SELECT id,
+               name,
+               parent_id,
+               sort,
+               created_time
+        FROM case_folder
+        ORDER BY sort ASC, id ASC
+    </select>
+
+    <select id="countByParentId" resultType="int">
+        SELECT COUNT(1) FROM case_folder WHERE parent_id = #{parentId}
+    </select>
+</mapper>

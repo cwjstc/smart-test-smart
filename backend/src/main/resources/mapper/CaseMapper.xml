@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xly.casecontroller.mapper.CaseMapper">
+
+    <resultMap id="CaseResponseMap" type="com.xly.casecontroller.dto.CaseResponse">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="priority" column="priority"/>
+        <result property="type" column="type"/>
+        <result property="moduleId" column="module_id"/>
+        <result property="ownerId" column="owner_id"/>
+        <result property="folderId" column="folder_id"/>
+        <result property="ownerName" column="owner_name"/>
+        <result property="precondition" column="precondition"/>
+        <result property="steps" column="steps"/>
+        <result property="expectedResult" column="expected_result"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="createdByName" column="created_by_name"/>
+        <result property="createdTime" column="created_time"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="updatedByName" column="updated_by_name"/>
+        <result property="updatedTime" column="updated_time"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.xly.casecontroller.entity.Case" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO test_case (title, priority, type, module_id, folder_id, owner_id, precondition, steps, expected_result,
+                               created_by, created_time, updated_by, updated_time)
+        VALUES (#{title}, #{priority}, #{type}, #{moduleId}, #{folderId}, #{ownerId}, #{precondition}, #{steps}, #{expectedResult},
+                #{createdBy}, #{createdTime}, #{updatedBy}, #{updatedTime})
+    </insert>
+
+    <update id="update" parameterType="com.xly.casecontroller.entity.Case">
+        UPDATE test_case
+        SET title = #{title},
+            priority = #{priority},
+            type = #{type},
+            module_id = #{moduleId},
+            folder_id = #{folderId},
+            owner_id = #{ownerId},
+            precondition = #{precondition},
+            steps = #{steps},
+            expected_result = #{expectedResult},
+            updated_by = #{updatedBy},
+            updated_time = #{updatedTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM test_case WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByIds">
+        DELETE FROM test_case WHERE id IN
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+    <update id="moveModule">
+        UPDATE test_case
+        SET module_id = #{moduleId}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </update>
+
+    <update id="moveFolder">
+        UPDATE test_case
+        SET folder_id = #{folderId}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="selectById" resultMap="CaseResponseMap">
+        SELECT c.id,
+               c.title,
+               c.priority,
+               c.type,
+               c.module_id,
+               c.owner_id,
+               c.folder_id,
+               u1.name AS owner_name,
+               c.precondition,
+               c.steps,
+               c.expected_result,
+               c.created_by,
+               u2.name AS created_by_name,
+               c.created_time,
+               c.updated_by,
+               u3.name AS updated_by_name,
+               c.updated_time
+        FROM test_case c
+                 LEFT JOIN `user` u1 ON c.owner_id = u1.id
+                 LEFT JOIN `user` u2 ON c.created_by = u2.id
+                 LEFT JOIN `user` u3 ON c.updated_by = u3.id
+        WHERE c.id = #{id}
+    </select>
+
+    <select id="selectPage" resultMap="CaseResponseMap">
+        SELECT c.id,
+               c.title,
+               c.priority,
+               c.type,
+               c.module_id,
+               c.owner_id,
+               c.folder_id,
+               u1.name AS owner_name,
+               c.precondition,
+               c.steps,
+               c.expected_result,
+               c.created_by,
+               u2.name AS created_by_name,
+               c.created_time,
+               c.updated_by,
+               u3.name AS updated_by_name,
+               c.updated_time
+        FROM test_case c
+                 LEFT JOIN `user` u1 ON c.owner_id = u1.id
+                 LEFT JOIN `user` u2 ON c.created_by = u2.id
+                 LEFT JOIN `user` u3 ON c.updated_by = u3.id
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND c.title LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+            <if test="priority != null and priority != ''">
+                AND c.priority = #{priority}
+            </if>
+            <if test="type != null and type != ''">
+                AND c.type = #{type}
+            </if>
+            <if test="ownerId != null">
+                AND c.owner_id = #{ownerId}
+            </if>
+            <if test="moduleId != null">
+                AND c.module_id = #{moduleId}
+            </if>
+            <if test="folderId != null">
+                AND c.folder_id = #{folderId}
+            </if>
+        </where>
+        ORDER BY c.id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(1)
+        FROM test_case c
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND c.title LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+            <if test="priority != null and priority != ''">
+                AND c.priority = #{priority}
+            </if>
+            <if test="type != null and type != ''">
+                AND c.type = #{type}
+            </if>
+            <if test="ownerId != null">
+                AND c.owner_id = #{ownerId}
+            </if>
+            <if test="moduleId != null">
+                AND c.module_id = #{moduleId}
+            </if>
+            <if test="folderId != null">
+                AND c.folder_id = #{folderId}
+            </if>
+        </where>
+    </select>
+
+    <select id="countByFolderId" resultType="int">
+        SELECT COUNT(1) FROM test_case WHERE folder_id = #{folderId}
+    </select>
+
+    <select id="existsById" resultType="int">
+        SELECT COUNT(1) FROM test_case WHERE id = #{id}
+    </select>
+
+    <select id="countByTitleAndFolder" resultType="int">
+        SELECT COUNT(1)
+        FROM test_case
+        WHERE title = #{title}
+        <choose>
+            <when test="folderId != null">
+                AND folder_id = #{folderId}
+            </when>
+            <otherwise>
+                AND folder_id IS NULL
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xly.casecontroller.mapper.UserMapper">
+
+    <select id="selectByUsername" parameterType="string" resultType="com.xly.casecontroller.entity.User">
+        SELECT id,
+               username,
+               password,
+               name,
+               status,
+               created_time
+        FROM `user`
+        WHERE username = #{username}
+        LIMIT 1
+    </select>
+
+    <select id="selectById" parameterType="long" resultType="com.xly.casecontroller.entity.User">
+        SELECT id,
+               username,
+               password,
+               name,
+               status,
+               created_time
+        FROM `user`
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.xly.casecontroller.entity.User">
+        SELECT id,
+               username,
+               password,
+               name,
+               status,
+               created_time
+        FROM `user`
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectEnabled" resultType="com.xly.casecontroller.entity.User">
+        SELECT id,
+               username,
+               password,
+               name,
+               status,
+               created_time
+        FROM `user`
+        WHERE status = 'ENABLED' OR status = '启用'
+        ORDER BY id DESC
+    </select>
+
+    <insert id="insert" parameterType="com.xly.casecontroller.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `user` (username, password, name, status, created_time)
+        VALUES (#{username}, #{password}, #{name}, #{status}, #{createdTime})
+    </insert>
+
+    <update id="updateBase" parameterType="com.xly.casecontroller.entity.User">
+        UPDATE `user`
+        SET name = #{name},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updatePassword">
+        UPDATE `user`
+        SET password = #{password}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM `user` WHERE id = #{id}
+    </delete>
+
+    <select id="selectManagePage" resultType="com.xly.casecontroller.entity.User">
+        SELECT id,
+               username,
+               password,
+               name,
+               status,
+               created_time
+        FROM `user`
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (username LIKE CONCAT('%', #{keyword}, '%') OR name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="status != null and status != ''">
+                <choose>
+                    <when test="status == 'ENABLED'">
+                        AND (status = 'ENABLED' OR status = '启用')
+                    </when>
+                    <when test="status == 'DISABLED'">
+                        AND (status = 'DISABLED' OR status = '禁用')
+                    </when>
+                    <otherwise>
+                        AND status = #{status}
+                    </otherwise>
+                </choose>
+            </if>
+        </where>
+        ORDER BY id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countManage" resultType="long">
+        SELECT COUNT(1)
+        FROM `user`
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (username LIKE CONCAT('%', #{keyword}, '%') OR name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="status != null and status != ''">
+                <choose>
+                    <when test="status == 'ENABLED'">
+                        AND (status = 'ENABLED' OR status = '启用')
+                    </when>
+                    <when test="status == 'DISABLED'">
+                        AND (status = 'DISABLED' OR status = '禁用')
+                    </when>
+                    <otherwise>
+                        AND status = #{status}
+                    </otherwise>
+                </choose>
+            </if>
+        </where>
+    </select>
+
+    <select id="countByUsername" resultType="int">
+        SELECT COUNT(1) FROM `user` WHERE username = #{username}
+    </select>
+
+    <select id="countByUsernameExcludeId" resultType="int">
+        SELECT COUNT(1) FROM `user` WHERE username = #{username} AND id != #{id}
+    </select>
+</mapper>

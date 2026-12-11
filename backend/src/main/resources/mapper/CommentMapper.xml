@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xly.casecontroller.mapper.CommentMapper">
+
+    <insert id="insert" parameterType="com.xly.casecontroller.entity.Comment" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO comment (case_id, content, created_by, created_time)
+        VALUES (#{caseId}, #{content}, #{createdBy}, #{createdTime})
+    </insert>
+
+    <select id="selectByCaseId" resultType="com.xly.casecontroller.dto.CommentResponse">
+        SELECT c.id,
+               c.case_id,
+               c.content,
+               c.created_by,
+               u.name AS created_by_name,
+               c.created_time
+        FROM comment c
+                 LEFT JOIN `user` u ON c.created_by = u.id
+        WHERE c.case_id = #{caseId}
+        ORDER BY c.id DESC
+    </select>
+
+    <delete id="deleteByCaseId" parameterType="long">
+        DELETE FROM comment WHERE case_id = #{caseId}
+    </delete>
+
+    <delete id="deleteByCaseIds">
+        DELETE FROM comment WHERE case_id IN
+        <foreach collection="caseIds" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

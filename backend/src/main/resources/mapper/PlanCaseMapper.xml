@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xly.casecontroller.mapper.PlanCaseMapper">
+
+    <insert id="insertBatch">
+        INSERT INTO plan_case (plan_id, case_id, executor_id, execute_status)
+        VALUES
+        <foreach collection="items" item="item" separator=",">
+            (#{item.planId}, #{item.caseId}, #{item.executorId}, #{item.executeStatus})
+        </foreach>
+    </insert>
+
+    <update id="update">
+        UPDATE plan_case
+        <set>
+            <if test="executorId != null">
+                executor_id = #{executorId},
+            </if>
+            <if test="executeStatus != null and executeStatus != ''">
+                execute_status = #{executeStatus},
+            </if>
+        </set>
+        WHERE plan_id = #{planId}
+          AND case_id = #{caseId}
+    </update>
+
+    <select id="selectByPlanId" resultType="com.xly.casecontroller.dto.PlanCaseResponse">
+        SELECT pc.plan_id,
+               pc.case_id,
+               c.title AS case_title,
+               pc.executor_id,
+               u.name AS executor_name,
+               pc.execute_status
+        FROM plan_case pc
+                 LEFT JOIN test_case c ON pc.case_id = c.id
+                 LEFT JOIN `user` u ON pc.executor_id = u.id
+        WHERE pc.plan_id = #{planId}
+        ORDER BY pc.case_id DESC
+    </select>
+
+    <delete id="deleteByPlanId" parameterType="long">
+        DELETE FROM plan_case WHERE plan_id = #{planId}
+    </delete>
+
+    <delete id="deleteByCaseIds">
+        DELETE FROM plan_case WHERE case_id IN
+        <foreach collection="caseIds" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByPlanAndCaseIds">
+        DELETE FROM plan_case
+        WHERE plan_id = #{planId}
+          AND case_id IN
+        <foreach collection="caseIds" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectStatusStats" resultType="com.xly.casecontroller.dto.PlanStatusCount">
+        SELECT execute_status,
+               COUNT(1) AS count
+        FROM plan_case
+        WHERE plan_id = #{planId}
+        GROUP BY execute_status
+    </select>
+</mapper>
