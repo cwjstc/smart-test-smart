@@ -24,6 +24,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# ---------- Dify ----------
+# 应用包是二进制 ZIP，可能残留配置；优先提交导出的 YAML DSL
+*.ifpkg
+
 # ---------- 系统与编辑器 ----------
 .DS_Store
 Thumbs.db

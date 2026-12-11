@@ -26,15 +26,21 @@
 
 可使用 Dify 官方 Docker Compose 部署，确保浏览器可以直接访问其地址（例如 `http://localhost` 或 `http://192.168.1.10`）。
 
-### 2. 导入工作流
+### 2. 导出并提交工作流
 
-本仓库不包含具体的工作流 DSL（它依赖你使用的模型、知识库和提示词）。导出与导入方式：
+本仓库不包含具体的工作流内容（它依赖你使用的模型、知识库和提示词）。Dify 从 **1.18.0** 开始，导出默认生成 `.ifpkg` 应用包——它是 ZIP 容器，里面包含 DSL、应用图标和插件依赖，并不是纯文本 YAML。
 
-1. 在现有 Dify 工作区打开「智测助手」应用；
-2. 应用编排页面选择 **导出 DSL**，得到 `workflow.yml`；
-3. 将文件放到本目录：`docs/dify/workflow.yml`（建议提交，便于他人复现）；
-4. 在目标 Dify 中新建应用 → **导入 DSL** → 选择该文件；
-5. 重新配置模型供应商、知识库与 API Key（DSL 不包含密钥），然后发布。
+公开仓库建议提交 YAML 版本，便于 review、diff 和跨版本导入：
+
+- **优先**：导出时选择 **YAML / DSL**，保存为 `docs/dify/workflow.yml`
+- **如果只拿到 `.ifpkg`**：
+  1. 复制一份并改名为 `.zip`，解压；
+  2. 取出其中的 `app.yaml`（应用 DSL），重命名为 `workflow.yml`；
+  3. 提交前检查文件里是否含 API Key、内部地址、知识库 ID 等敏感信息。
+- **导入兼容性**：`.ifpkg` 只能导入 Dify 1.18+；旧版本请导入解压出来的 `workflow.yml`。
+- 将文件放到本目录并在目标 Dify 中新建应用 → 导入 → 重新配置模型、知识库和凭据后发布。
+
+> 本仓库的 `.gitignore` 默认忽略 `*.ifpkg`，避免把二进制包和可能残留的配置提交到公开仓库。
 
 ### 3. 获取嵌入 token
 
@@ -69,6 +75,7 @@ docker compose build frontend && docker compose up -d frontend
 | 按钮出现但窗口打不开 | 浏览器无法访问 `VITE_DIFY_BASE_URL`，检查地址、端口和防火墙 |
 | 控制台报 CORS / 跨域 | 在 Dify 侧确认允许前端来源，或让两者同域部署 |
 | 修改 `.env` 后无变化 | Vite 变量在构建期注入，需要重新 `docker compose build frontend` |
+| 导出文件是 `.ifpkg` | Dify 1.18+ 的默认应用包格式；改选 YAML 导出，或解压后取 `app.yaml` |
 
 ## 安全说明
 
