@@ -2,7 +2,7 @@
   <el-container class="app-shell">
     <el-header class="app-header">
       <div class="brand">
-        <span class="brand-mark">TestCase</span>
+        <span class="brand-mark">智测云</span>
       </div>
       <el-menu
         mode="horizontal"

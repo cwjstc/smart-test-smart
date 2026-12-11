@@ -2,9 +2,9 @@
   <div class="login-page">
     <div class="login-content">
       <div class="brand">
-        <img class="brand-logo" src="/yang_logo.png" alt="Yang logo" />
+        <img class="brand-logo" src="/yang_logo.png" alt="智测云 logo" />
         <div class="brand-name">
-          Yang<span class="brand-sub">——测试用例一体式平台</span>
+          智测云<span class="brand-sub">——测试用例一体化平台</span>
         </div>
       </div>
       <div class="login-card">
