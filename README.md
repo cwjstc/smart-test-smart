@@ -92,6 +92,8 @@ npm run dev        # http://localhost:8096，已代理 /api 到 8089
 
 ## 界面预览
 
+> 截图中的「智测助手」悬浮入口需要配置 `VITE_DIFY_TOKEN` 后才会显示。
+
 | 登录 | 用例库 |
 |---|---|
 | ![登录](docs/screenshots/login.png) | ![用例库](docs/screenshots/cases.png) |
