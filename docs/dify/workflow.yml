@@ -1,0 +1,2374 @@
+app:
+  description: '测试专属助手：
+
+    1.支持需求文档——测试用例
+
+    2.支持需求描述——测试用例
+
+    3.支持测试用例【追问模式】优化'
+  icon: 🤖
+  icon_background: '#FFE4E8'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 智测助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: bowenliang123/md_exporter:2.2.0@9f39c2c2c1cd09180e2cc053090adc9886019483f502727467f136712b8b9639
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.8@db0962090d930c2e6c4c6ced76d2801ca4b3c5cee350460c4b03088c29b61346
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFE4E8'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 智测助手
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables:
+  - description: 存放生成的测试用例（最新的）
+    id: f1dcc264-5060-440e-8e5c-2bc1085ccd57
+    name: text
+    selector:
+    - conversation
+    - text
+    value: ''
+    value_type: string
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      - document
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 17671086095540-source-17675142449950-target
+      selected: false
+      source: '17671086095540'
+      sourceHandle: source
+      target: '17675142449950'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 17675143524350-source-17675143579560-target
+      selected: false
+      source: '17675143524350'
+      sourceHandle: source
+      target: '17675143579560'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1767011651809-source-1767519443889-target
+      selected: false
+      source: '1767011651809'
+      sourceHandle: source
+      target: '1767519443889'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1767519443889-true-1767105978134-target
+      selected: false
+      source: '1767519443889'
+      sourceHandle: 'true'
+      target: '1767105978134'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: question-classifier
+      id: 1767105978134-true-1767110572932-target
+      selected: false
+      source: '1767105978134'
+      sourceHandle: 'true'
+      target: '1767110572932'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1767519443889-false-1767520084686-target
+      selected: false
+      source: '1767519443889'
+      sourceHandle: 'false'
+      target: '1767520084686'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1767520084686-false-1767520197404-target
+      selected: false
+      source: '1767520084686'
+      sourceHandle: 'false'
+      target: '1767520197404'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1767108314459-source-1767521606176-target
+      selected: false
+      source: '1767108314459'
+      sourceHandle: source
+      target: '1767521606176'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: tool
+      id: 1767521606176-source-1767518885714-target
+      selected: false
+      source: '1767521606176'
+      sourceHandle: source
+      target: '1767518885714'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1767518885714-source-1767110331967-target
+      selected: false
+      source: '1767518885714'
+      sourceHandle: source
+      target: '1767110331967'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: question-classifier
+      id: 1767105978134-false-17675267222260-target
+      selected: false
+      source: '1767105978134'
+      sourceHandle: 'false'
+      target: '17675267222260'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: document-extractor
+      id: 17675267222260-2-1767105937413-target
+      selected: false
+      source: '17675267222260'
+      sourceHandle: '2'
+      target: '1767105937413'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1767105937413-source-17671086095540-target
+      selected: false
+      source: '1767105937413'
+      sourceHandle: source
+      target: '17671086095540'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: llm-source-1767108314459-target
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: '1767108314459'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1767110572932-1-llm-target
+      selected: false
+      source: '1767110572932'
+      sourceHandle: '1'
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1767110572932-2-1767110660632-target
+      selected: false
+      source: '1767110572932'
+      sourceHandle: '2'
+      target: '1767110660632'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 17675267222260-1-1767110660632-target
+      selected: false
+      source: '17675267222260'
+      sourceHandle: '1'
+      target: '1767110660632'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1767110660632-source-answer-target
+      selected: false
+      source: '1767110660632'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1767110331967-source-1767511538651-target
+      selected: false
+      source: '1767110331967'
+      sourceHandle: source
+      target: '1767511538651'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 17675142449950-source-17675270153750-target
+      selected: false
+      source: '17675142449950'
+      sourceHandle: source
+      target: '17675270153750'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: tool
+      id: 17675270153750-source-17675189703250-target
+      selected: false
+      source: '17675270153750'
+      sourceHandle: source
+      target: '17675189703250'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 17675189703250-source-17675143524350-target
+      selected: false
+      source: '17675189703250'
+      sourceHandle: source
+      target: '17675143524350'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1767520084686-true-1767528198066-target
+      selected: false
+      source: '1767520084686'
+      sourceHandle: 'true'
+      target: '1767528198066'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1767528198066-source-1767528530129-target
+      selected: false
+      source: '1767528198066'
+      sourceHandle: source
+      target: '1767528530129'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: tool
+      id: 1767528530129-source-17675287269880-target
+      selected: false
+      source: '1767528530129'
+      sourceHandle: source
+      target: '17675287269880'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 17675287269880-source-17675287339590-target
+      selected: false
+      source: '17675287269880'
+      sourceHandle: source
+      target: '17675287339590'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 17675287339590-source-17675287714060-target
+      selected: false
+      source: '17675287339590'
+      sourceHandle: source
+      target: '17675287714060'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 开启【用例-追问优化】模式
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: checkbox
+          variable: later
+      height: 108
+      id: '1767011651809'
+      position:
+        x: 67.90073265871865
+        y: 324.09199542124844
+      positionAbsolute:
+        x: 67.90073265871865
+        y: 324.09199542124844
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        default_value:
+        - key: text
+          type: string
+          value: 抱歉，当前输入内容导致【测试点生成】节点异常，请联系管理员QQ：2622490729
+        desc: 仅根据需求描述生成测试点
+        error_strategy: default-value
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 8192
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: e39e475a-d8dd-4bd9-93d6-a714cd242ad1
+          role: system
+          text: "# 角色\n你是一位经验丰富、专业的测试工程师，擅长从复杂的原始需求中提炼核心测试点。\n\n# 任务\n以下是完成任务的详细步骤：\n\
+            \n1. **需求深入挖掘**:\n   - 细致阅读需求描述，识别所有功能性和非功能性需求。\n   - 标注需求中的模糊点或矛盾点，提出澄清问题。\n\
+            \   - 充分理解任务的背景和技术内涵，确保测试覆盖全面。\n\n2. **测试设计原则**:\n   - 常规使用常见设计方法，如等价类、边界值分析、错误推测法、场景法、流程图分析等。\n\
+            \   - 根据不同类型的需求，精确匹配最适合的设计方法。\n\n3. **异常情境设计**:\n   - 设计非正常、空值、越界值等异常输入测试用例。\n\
+            \   - 设计系统状态与业务多场景的处理能力测试。\n\n4. **用户视角测试**:\n   - 从用户的角度思考问题，确保模型贴近实际应用场景。\n\
+            \   - 从用户假设、期望结果等方面出发，完全覆盖测试点的设计。\n\n# 输出要求\n仅需设计测试点，无需提供详细的测试用例。  \n\
+            输出格式为 markdown 形式，不要包含 ```markdown\\n 等语言标识，只输出标准的 markdown。\n\n# 需求描述\n\
+            {{{#sys.query#}}}\n\n# 示例\n输入：用户登录功能，要求用户输入6-20个字母数字组合，密码8-16位且必须包含大小写和特殊字符。\n\
+            \n输入格式：  \n- 用户名6位，密码8位，是正常登录  \n- 用户名10位，密码16位，是正常登录  \n- 异常输入：用户名6位\
+            \  \n- 用户输入：用户名21位  \n- 用户输入：密码7位  \n- 用户输入：密码17位  \n- 用户输入：密码输入纯数字/纯字母/纯字符等\
+            \  \n- 用户名为空  \n- 密码为空  \n- 连续5次错误密码后锁定账户"
+        selected: false
+        structured_output_enabled: false
+        title: 测试点生成-业务描述
+        type: llm
+        vision:
+          enabled: false
+      height: 151
+      id: llm
+      position:
+        x: 998.2976348491561
+        y: -442.1395615986581
+      positionAbsolute:
+        x: 998.2976348491561
+        y: -442.1395615986581
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1767110660632.text#}}'
+        desc: 通用检索内容（后续可以先查知识库再检索）
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 145
+      id: answer
+      position:
+        x: 1333.3080265784777
+        y: -33.58229868725232
+      positionAbsolute:
+        x: 1333.3080265784777
+        y: -33.58229868725232
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 提取prd文档内容
+        is_array_file: true
+        selected: false
+        title: 提取PRD内容
+        type: document-extractor
+        variable_selector:
+        - sys
+        - files
+      height: 131
+      id: '1767105937413'
+      position:
+        x: 819.1351184230133
+        y: 525.7052249522542
+      positionAbsolute:
+        x: 819.1351184230133
+        y: 525.7052249522542
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: 54e0dc8e-7298-4e8f-b7ed-3abb21473ce5
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          id: 'true'
+          logical_operator: or
+        selected: false
+        title: 条件分支-是否上传文件类型
+        type: if-else
+      height: 123
+      id: '1767105978134'
+      position:
+        x: 387.8320466763623
+        y: -9.574843202924384
+      positionAbsolute:
+        x: 387.8320466763623
+        y: -9.574843202924384
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        default_value:
+        - key: text
+          type: string
+          value: 抱歉，当前输入内容导致【测试用例生成】节点异常，请联系管理员QQ：2622490729
+        error_strategy: default-value
+        model:
+          completion_params:
+            max_tokens: 8192
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 43ae2065-928a-4379-882f-a4b8f70c65ca
+          role: system
+          text: '# 任务
+
+            针对{{#llm.text#}}输出的测试点，输出表格类型的测试用例。表格为：用例编号、模块、用例标题、用例优先级、前置条件、测试步骤、预期结果、备注。
+
+            #注意事项
+
+            其中，测试点作为用例的用例标题。测试步骤和预期结果从{{#sys.query#}}梳理(若{{#sys.query#}}无具体步骤和结果，则根据实际情况{{#llm.text#}}进行生成)。
+
+            测试步骤中的每个序号及内容必须对应预期结果中的序号及内容（不能两边序号不一致）
+
+            模块根据{{#llm.text#}}来内容来划分（但不要将是什么类型的测试划为模块，应该按功能或者页面场景等划分），且要有层级关系如：父模块/子模块/...（层级不宜过多，根据需求来）
+
+            每个步骤之间换行\n输出
+
+            特别注意：每行用例内容都必须完整，不准出现个别用例表头下的内容为空
+
+            优先级格式：P0、P1、P2、P3
+
+            备注内容默认为空
+
+            # 输出
+
+            将表格类型的测试用例，转化为表格类型的markdown，不要包含 "markdown\n 等语言标签，只输出标准的markdown表格。'
+        selected: false
+        title: 测试用例生成-单个类型
+        type: llm
+        vision:
+          enabled: false
+      height: 123
+      id: '1767108314459'
+      position:
+        x: 1397.8884114550904
+        y: -297.4338276922158
+      positionAbsolute:
+        x: 1397.8884114550904
+        y: -297.4338276922158
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        default_value:
+        - key: text
+          type: string
+          value: 抱歉，当前输入内容导致【测试点生成】节点异常，请联系管理员QQ：2622490729
+        desc: 根据需求描述+需求文档/单需求文档生成测试点
+        error_strategy: default-value
+        memory:
+          query_prompt_template: '{{#sys.query#}}{{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 8192
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: e39e475a-d8dd-4bd9-93d6-a714cd242ad1
+          role: system
+          text: "# 角色\n你是一位经验丰富、专业的测试工程师，擅长从复杂的原始需求中提炼核心测试点。\n\n# 任务\n以下是完成任务的详细步骤：\n\
+            \n1. **需求深入挖掘**:\n   - 细致阅读需求文档，识别所有功能性和非功能性需求。\n   - 标注需求中的模糊点或矛盾点，提出澄清问题。\n\
+            \   - 充分理解任务的背景和技术内涵，确保测试覆盖全面。\n\n2. **测试设计原则**:\n   - 常规使用常见设计方法，如等价类、边界值分析、错误推测法、场景法、流程图分析等。\n\
+            \   - 根据不同类型的需求，精确匹配最适合的设计方法。\n\n3. **异常情境设计**:\n   - 设计非正常、空值、越界值等异常输入测试用例。\n\
+            \   - 设计系统状态与业务多场景的处理能力测试。\n\n4. **用户视角测试**:\n   - 从用户的角度思考问题，确保模型贴近实际应用场景。\n\
+            \   - 从用户假设、期望结果等方面出发，完全覆盖测试点的设计。\n\n# 输出要求\n仅需设计测试点，无需提供详细的测试用例。  \n\
+            输出格式为 markdown 形式，不要包含 ```markdown\\n 等语言标签，只输出标准的 markdown。\n\n# 需求文档\n\
+            {{{#sys.files#}}}\n\n# 需求描述\n{{{#sys.query#}}}\n\n# 示例\n输入：用户登录功能，要求用户输入6-20个字母数字组合，密码8-16位且必须包含大小写和特殊字符。\n\
+            \n输入格式：  \n- 用户名6位，密码8位，是正常登录  \n- 用户名10位，密码16位，是正常登录  \n- 异常输入：用户名6位\
+            \  \n- 用户输入：用户名21位  \n- 用户输入：密码7位  \n- 用户输入：密码17位  \n- 用户输入：密码输入纯数字/纯字母/纯字符等\
+            \  \n- 用户名为空  \n- 密码为空  \n- 连续5次错误密码后锁定账户\n"
+        selected: false
+        structured_output_enabled: false
+        title: 测试点生成-PRD+描述
+        type: llm
+        vision:
+          enabled: false
+      height: 167
+      id: '17671086095540'
+      position:
+        x: 1040.0208319643864
+        y: 172.71343545954778
+      positionAbsolute:
+        x: 1040.0208319643864
+        y: 172.71343545954778
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 输出Execel格式的测试用例
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Input text of single or multiple Markdown tables, with worksheets
+              supported. All the heading texts (eg. #, ##) will be used as worksheet
+              names in order.'
+            ja_JP: 'Input text of single or multiple Markdown tables, with worksheets
+              supported. All the heading texts (eg. #, ##) will be used as worksheet
+              names in order.'
+            pt_BR: 'Input text of single or multiple Markdown tables, with worksheets
+              supported. All the heading texts (eg. #, ##) will be used as worksheet
+              names in order.'
+            zh_Hans: '单个或多个 Markdown 表格的文本输入，支持工作表。所有标题文本（例如 #, ##）将依次用作工作表名称。'
+          label:
+            en_US: Markdown table text
+            ja_JP: Markdown table text
+            pt_BR: Markdown table text
+            zh_Hans: Markdown 表格文本
+          llm_description: ''
+          max: null
+          min: null
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 'true'
+          form: form
+          human_description:
+            en_US: Convert cell values into text type to void decimal precision loss
+              in display
+            ja_JP: Convert cell values into text type to void decimal precision loss
+              in display
+            pt_BR: Convert cell values into text type to void decimal precision loss
+              in display
+            zh_Hans: 转换单元格值为文本类型，避免显示时的小数精度丢失
+          label:
+            en_US: Enforce text type
+            ja_JP: Enforce text type
+            pt_BR: Enforce text type
+            zh_Hans: 强制单元格值为文本类型
+          llm_description: Whether to convert cell values into string type, default
+            to "true"
+          max: null
+          min: null
+          name: force_text_value
+          options:
+          - icon: ''
+            label:
+              en_US: 'Yes'
+              ja_JP: 'Yes'
+              pt_BR: 'Yes'
+              zh_Hans: 是
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: 'No'
+              ja_JP: 'No'
+              pt_BR: 'No'
+              zh_Hans: 否
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional custom output file name, and the filename suffix is not
+              required.
+            ja_JP: Optional custom output file name, and the filename suffix is not
+              required.
+            pt_BR: Optional custom output file name, and the filename suffix is not
+              required.
+            zh_Hans: 可选的自定义输出文件名，后缀名无需指定
+          label:
+            en_US: Output Filename
+            ja_JP: Output Filename
+            pt_BR: Output Filename
+            zh_Hans: 输出文件名
+          llm_description: ''
+          max: null
+          min: null
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          force_text_value: ''
+          md_text: ''
+          output_filename: ''
+        plugin_id: bowenliang123/md_exporter
+        plugin_unique_identifier: bowenliang123/md_exporter:2.2.0@9f39c2c2c1cd09180e2cc053090adc9886019483f502727467f136712b8b9639
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=af5a7a26-cc97-49bf-860c-f491d3074b2a&filename=f0bad95cda1671b4e49f0e05df6122ef9ec5d554e138f128795d11d3806c00ef.svg
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_type: builtin
+        selected: false
+        title: Markdown 转 XLSX 文件
+        tool_configurations:
+          force_text_value:
+            type: constant
+            value: 'true'
+        tool_description: 将 Markdown 表格转换为 XLSX 文件的工具
+        tool_label: Markdown 转 XLSX 文件
+        tool_name: md_to_xlsx
+        tool_node_version: '2'
+        tool_parameters:
+          md_text:
+            type: mixed
+            value: '{{#1767108314459.text#}}'
+          output_filename:
+            type: mixed
+            value: '{{#1767518885714.text#}}-测试用例'
+        type: tool
+      height: 115
+      id: '1767110331967'
+      position:
+        x: 2259.2952111890595
+        y: -135.3959001827288
+      positionAbsolute:
+        x: 2259.2952111890595
+        y: -135.3959001827288
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        classes:
+        - id: '1'
+          name: '{{#sys.query#}}内容主要与【测试用例生成或测试分析】相关，包括但不限于：
+
+
+            - 明确要求生成、补充、修改、优化测试用例
+
+            - 要求进行测试点分析、测试场景拆分、测试覆盖分析
+
+            - 讨论如何测试某个功能、接口或业务流程
+
+            - 涉及功能测试、接口测试、业务流程测试、场景测试
+
+            - 涉及测试设计方法，如边界值分析、异常场景、等价类、判定表、状态流转等
+
+            - 用户的核心目标是“如何测试”或“测试是否完整”
+
+
+            只要用户的主要意图是进行测试设计或产出测试内容，即使未明确提到“测试用例”四个字，也应归入本分类。
+
+            '
+        - id: '2'
+          name: '{{#sys.query#}}内容不以【测试用例生成或测试分析】为主要目的，包括但不限于：
+
+
+            - 开发实现、代码编写、技术方案或框架使用问题
+
+            - 系统架构、原理解释、概念性问题
+
+            - 工具或平台使用问题（如 Dify、IDE、部署、配置等）
+
+            - 产品或需求层面的讨论，而非如何进行测试
+
+            - 泛测试知识说明，但未要求设计或生成测试用例或测试分析内容
+
+
+            如果用户的目标不是产出或完善测试内容，应归入本分类。
+
+            当意图无法明确判断时，默认归入本分类。
+
+            '
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: 纯文本-测试相关度区分
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 181
+      id: '1767110572932'
+      position:
+        x: 543.551267546105
+        y: -339.33648661374315
+      positionAbsolute:
+        x: 543.551267546105
+        y: -339.33648661374315
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 通用检索模型
+        memory:
+          query_prompt_template: '{{#sys.query#}}{{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 84
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: a458944a-05b6-41ca-8622-164b857543b5
+          role: system
+          text: 根据{{#sys.query#}}和{{#sys.files#}}生成对应内容即可
+        selected: false
+        title: 通用检索
+        type: llm
+        vision:
+          enabled: false
+      height: 115
+      id: '1767110660632'
+      position:
+        x: 955.3656654972822
+        y: -16.20078608008926
+      positionAbsolute:
+        x: 955.3656654972822
+        y: -16.20078608008926
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: 生成内容仅供参考和辅助，请以实际需求为准。如针对生成结果有疑虑则请在【新对话设置】中开启追问模式{{#1767110331967.files#}}
+        desc: ''
+        selected: false
+        title: 回复内容＋用例
+        type: answer
+        variables: []
+      height: 149
+      id: '1767511538651'
+      position:
+        x: 2620.307776148635
+        y: -155.10021554736397
+      positionAbsolute:
+        x: 2620.307776148635
+        y: -155.10021554736397
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        default_value:
+        - key: text
+          type: string
+          value: 抱歉，当前输入内容导致【测试用例生成】节点异常，请联系管理员QQ：2622490729
+        error_strategy: default-value
+        model:
+          completion_params:
+            max_tokens: 8192
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 43ae2065-928a-4379-882f-a4b8f70c65ca
+          role: system
+          text: '# 任务
+
+            针对{{#17671086095540.text#}}输出的测试点，输出表格类型的测试用例。表格为：用例编号、模块、用例标题、用例优先级、前置条件、测试步骤、预期结果。
+
+            #注意事项
+
+            其中，测试点作为用例的用例标题。测试步骤和预期结果从{{#1767105937413.text#}}和{{#sys.query#}}梳理
+
+            测试步骤中的每个序号及内容必须对应预期结果中的序号及内容（不能两边序号不一致）
+
+            模块根据{{#17671086095540.text#}}来内容来划分（但不要将是什么类型的测试划为模块，应该按功能或者页面场景等划分），且要有层级关系如：父模块/子模块/...（层级不宜过多，根据需求来）
+
+            每个步骤之间换行\n输出
+
+            特别注意：每行用例内容都必须完整，不准出现个别用例表头下的内容为空
+
+            优先级格式：P0、P1、P2、P3
+
+            备注内容默认为空
+
+            # 输出
+
+            将表格类型的测试用例，转化为表格类型的markdown，不要包含 "markdown\n 等语言标签，只输出标准的markdown表格。
+
+            '
+        selected: false
+        structured_output_enabled: false
+        title: 测试用例生成-复合类型
+        type: llm
+        vision:
+          enabled: false
+      height: 123
+      id: '17675142449950'
+      position:
+        x: 1207.7504512824946
+        y: 588.2596976317767
+      positionAbsolute:
+        x: 1207.7504512824946
+        y: 588.2596976317767
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 输出Execel格式的测试用例
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Input text of single or multiple Markdown tables, with worksheets
+              supported. All the heading texts (eg. #, ##) will be used as worksheet
+              names in order.'
+            ja_JP: 'Input text of single or multiple Markdown tables, with worksheets
+              supported. All the heading texts (eg. #, ##) will be used as worksheet
+              names in order.'
+            pt_BR: 'Input text of single or multiple Markdown tables, with worksheets
+              supported. All the heading texts (eg. #, ##) will be used as worksheet
+              names in order.'
+            zh_Hans: '单个或多个 Markdown 表格的文本输入，支持工作表。所有标题文本（例如 #, ##）将依次用作工作表名称。'
+          label:
+            en_US: Markdown table text
+            ja_JP: Markdown table text
+            pt_BR: Markdown table text
+            zh_Hans: Markdown 表格文本
+          llm_description: ''
+          max: null
+          min: null
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 'true'
+          form: form
+          human_description:
+            en_US: Convert cell values into text type to void decimal precision loss
+              in display
+            ja_JP: Convert cell values into text type to void decimal precision loss
+              in display
+            pt_BR: Convert cell values into text type to void decimal precision loss
+              in display
+            zh_Hans: 转换单元格值为文本类型，避免显示时的小数精度丢失
+          label:
+            en_US: Enforce text type
+            ja_JP: Enforce text type
+            pt_BR: Enforce text type
+            zh_Hans: 强制单元格值为文本类型
+          llm_description: Whether to convert cell values into string type, default
+            to "true"
+          max: null
+          min: null
+          name: force_text_value
+          options:
+          - icon: ''
+            label:
+              en_US: 'Yes'
+              ja_JP: 'Yes'
+              pt_BR: 'Yes'
+              zh_Hans: 是
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: 'No'
+              ja_JP: 'No'
+              pt_BR: 'No'
+              zh_Hans: 否
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional custom output file name, and the filename suffix is not
+              required.
+            ja_JP: Optional custom output file name, and the filename suffix is not
+              required.
+            pt_BR: Optional custom output file name, and the filename suffix is not
+              required.
+            zh_Hans: 可选的自定义输出文件名，后缀名无需指定
+          label:
+            en_US: Output Filename
+            ja_JP: Output Filename
+            pt_BR: Output Filename
+            zh_Hans: 输出文件名
+          llm_description: ''
+          max: null
+          min: null
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          force_text_value: ''
+          md_text: ''
+          output_filename: ''
+        plugin_id: bowenliang123/md_exporter
+        plugin_unique_identifier: bowenliang123/md_exporter:2.2.0@9f39c2c2c1cd09180e2cc053090adc9886019483f502727467f136712b8b9639
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=af5a7a26-cc97-49bf-860c-f491d3074b2a&filename=f0bad95cda1671b4e49f0e05df6122ef9ec5d554e138f128795d11d3806c00ef.svg
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_type: builtin
+        selected: false
+        title: Markdown 转 XLSX 文件 (1)
+        tool_configurations:
+          force_text_value:
+            type: constant
+            value: 'true'
+        tool_description: 将 Markdown 表格转换为 XLSX 文件的工具
+        tool_label: Markdown 转 XLSX 文件
+        tool_name: md_to_xlsx
+        tool_node_version: '2'
+        tool_parameters:
+          md_text:
+            type: mixed
+            value: '{{#17675142449950.text#}}'
+          output_filename:
+            type: mixed
+            value: 测试用例
+        type: tool
+      height: 115
+      id: '17675143524350'
+      position:
+        x: 1750.0740981640247
+        y: 455.76443866654756
+      positionAbsolute:
+        x: 1750.0740981640247
+        y: 455.76443866654756
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: 生成内容仅供参考和辅助，请以实际需求为准。如针对生成结果有疑虑则请在【新对话设置】中开启追问模式{{#17675143524350.files#}}
+        desc: ''
+        selected: false
+        title: 回复内容+用例
+        type: answer
+        variables: []
+      height: 149
+      id: '17675143579560'
+      position:
+        x: 2092.4796591980185
+        y: 284.9438286376698
+      positionAbsolute:
+        x: 2092.4796591980185
+        y: 284.9438286376698
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: '%Y-%m-%d %H:%M:%S'
+          form: form
+          human_description:
+            en_US: Time format in strftime standard.
+            ja_JP: Time format in strftime standard.
+            pt_BR: Time format in strftime standard.
+            zh_Hans: strftime 标准的时间格式。
+          label:
+            en_US: Format
+            ja_JP: Format
+            pt_BR: Format
+            zh_Hans: 格式
+          llm_description: null
+          max: null
+          min: null
+          name: format
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: UTC
+          form: form
+          human_description:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          label:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          llm_description: null
+          max: null
+          min: null
+          name: timezone
+          options:
+          - icon: null
+            label:
+              en_US: UTC
+              ja_JP: UTC
+              pt_BR: UTC
+              zh_Hans: UTC
+            value: UTC
+          - icon: null
+            label:
+              en_US: America/New_York
+              ja_JP: America/New_York
+              pt_BR: America/New_York
+              zh_Hans: 美洲/纽约
+            value: America/New_York
+          - icon: null
+            label:
+              en_US: America/Los_Angeles
+              ja_JP: America/Los_Angeles
+              pt_BR: America/Los_Angeles
+              zh_Hans: 美洲/洛杉矶
+            value: America/Los_Angeles
+          - icon: null
+            label:
+              en_US: America/Chicago
+              ja_JP: America/Chicago
+              pt_BR: America/Chicago
+              zh_Hans: 美洲/芝加哥
+            value: America/Chicago
+          - icon: null
+            label:
+              en_US: America/Sao_Paulo
+              ja_JP: America/Sao_Paulo
+              pt_BR: América/São Paulo
+              zh_Hans: 美洲/圣保罗
+            value: America/Sao_Paulo
+          - icon: null
+            label:
+              en_US: Asia/Shanghai
+              ja_JP: Asia/Shanghai
+              pt_BR: Asia/Shanghai
+              zh_Hans: 亚洲/上海
+            value: Asia/Shanghai
+          - icon: null
+            label:
+              en_US: Asia/Ho_Chi_Minh
+              ja_JP: Asia/Ho_Chi_Minh
+              pt_BR: Ásia/Ho Chi Minh
+              zh_Hans: 亚洲/胡志明市
+            value: Asia/Ho_Chi_Minh
+          - icon: null
+            label:
+              en_US: Asia/Tokyo
+              ja_JP: Asia/Tokyo
+              pt_BR: Asia/Tokyo
+              zh_Hans: 亚洲/东京
+            value: Asia/Tokyo
+          - icon: null
+            label:
+              en_US: Asia/Dubai
+              ja_JP: Asia/Dubai
+              pt_BR: Asia/Dubai
+              zh_Hans: 亚洲/迪拜
+            value: Asia/Dubai
+          - icon: null
+            label:
+              en_US: Asia/Kolkata
+              ja_JP: Asia/Kolkata
+              pt_BR: Asia/Kolkata
+              zh_Hans: 亚洲/加尔各答
+            value: Asia/Kolkata
+          - icon: null
+            label:
+              en_US: Asia/Seoul
+              ja_JP: Asia/Seoul
+              pt_BR: Asia/Seoul
+              zh_Hans: 亚洲/首尔
+            value: Asia/Seoul
+          - icon: null
+            label:
+              en_US: Asia/Singapore
+              ja_JP: Asia/Singapore
+              pt_BR: Asia/Singapore
+              zh_Hans: 亚洲/新加坡
+            value: Asia/Singapore
+          - icon: null
+            label:
+              en_US: Europe/London
+              ja_JP: Europe/London
+              pt_BR: Europe/London
+              zh_Hans: 欧洲/伦敦
+            value: Europe/London
+          - icon: null
+            label:
+              en_US: Europe/Berlin
+              ja_JP: Europe/Berlin
+              pt_BR: Europe/Berlin
+              zh_Hans: 欧洲/柏林
+            value: Europe/Berlin
+          - icon: null
+            label:
+              en_US: Europe/Moscow
+              ja_JP: Europe/Moscow
+              pt_BR: Europe/Moscow
+              zh_Hans: 欧洲/莫斯科
+            value: Europe/Moscow
+          - icon: null
+            label:
+              en_US: Australia/Sydney
+              ja_JP: Australia/Sydney
+              pt_BR: Australia/Sydney
+              zh_Hans: 澳大利亚/悉尼
+            value: Australia/Sydney
+          - icon: null
+            label:
+              en_US: Pacific/Auckland
+              ja_JP: Pacific/Auckland
+              pt_BR: Pacific/Auckland
+              zh_Hans: 太平洋/奥克兰
+            value: Pacific/Auckland
+          - icon: null
+            label:
+              en_US: Africa/Cairo
+              ja_JP: Africa/Cairo
+              pt_BR: Africa/Cairo
+              zh_Hans: 非洲/开罗
+            value: Africa/Cairo
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          format: ''
+          timezone: ''
+        plugin_id: null
+        plugin_unique_identifier: ''
+        provider_icon: /console/api/workspaces/current/tool-provider/builtin/time/icon
+        provider_id: time
+        provider_name: time
+        provider_type: builtin
+        selected: false
+        title: 文件名-时间戳
+        tool_configurations:
+          format:
+            type: mixed
+            value: '%Y-%m-%d %H:%M:%S'
+          timezone:
+            type: constant
+            value: Asia/Shanghai
+        tool_description: 一个用于获取当前时间的工具。
+        tool_label: 获取当前时间
+        tool_name: current_time
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 113
+      id: '1767518885714'
+      position:
+        x: 2006.4212770088443
+        y: -241.49605983845663
+      positionAbsolute:
+        x: 2006.4212770088443
+        y: -241.49605983845663
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: '%Y-%m-%d %H:%M:%S'
+          form: form
+          human_description:
+            en_US: Time format in strftime standard.
+            ja_JP: Time format in strftime standard.
+            pt_BR: Time format in strftime standard.
+            zh_Hans: strftime 标准的时间格式。
+          label:
+            en_US: Format
+            ja_JP: Format
+            pt_BR: Format
+            zh_Hans: 格式
+          llm_description: null
+          max: null
+          min: null
+          name: format
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: UTC
+          form: form
+          human_description:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          label:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          llm_description: null
+          max: null
+          min: null
+          name: timezone
+          options:
+          - icon: null
+            label:
+              en_US: UTC
+              ja_JP: UTC
+              pt_BR: UTC
+              zh_Hans: UTC
+            value: UTC
+          - icon: null
+            label:
+              en_US: America/New_York
+              ja_JP: America/New_York
+              pt_BR: America/New_York
+              zh_Hans: 美洲/纽约
+            value: America/New_York
+          - icon: null
+            label:
+              en_US: America/Los_Angeles
+              ja_JP: America/Los_Angeles
+              pt_BR: America/Los_Angeles
+              zh_Hans: 美洲/洛杉矶
+            value: America/Los_Angeles
+          - icon: null
+            label:
+              en_US: America/Chicago
+              ja_JP: America/Chicago
+              pt_BR: America/Chicago
+              zh_Hans: 美洲/芝加哥
+            value: America/Chicago
+          - icon: null
+            label:
+              en_US: America/Sao_Paulo
+              ja_JP: America/Sao_Paulo
+              pt_BR: América/São Paulo
+              zh_Hans: 美洲/圣保罗
+            value: America/Sao_Paulo
+          - icon: null
+            label:
+              en_US: Asia/Shanghai
+              ja_JP: Asia/Shanghai
+              pt_BR: Asia/Shanghai
+              zh_Hans: 亚洲/上海
+            value: Asia/Shanghai
+          - icon: null
+            label:
+              en_US: Asia/Ho_Chi_Minh
+              ja_JP: Asia/Ho_Chi_Minh
+              pt_BR: Ásia/Ho Chi Minh
+              zh_Hans: 亚洲/胡志明市
+            value: Asia/Ho_Chi_Minh
+          - icon: null
+            label:
+              en_US: Asia/Tokyo
+              ja_JP: Asia/Tokyo
+              pt_BR: Asia/Tokyo
+              zh_Hans: 亚洲/东京
+            value: Asia/Tokyo
+          - icon: null
+            label:
+              en_US: Asia/Dubai
+              ja_JP: Asia/Dubai
+              pt_BR: Asia/Dubai
+              zh_Hans: 亚洲/迪拜
+            value: Asia/Dubai
+          - icon: null
+            label:
+              en_US: Asia/Kolkata
+              ja_JP: Asia/Kolkata
+              pt_BR: Asia/Kolkata
+              zh_Hans: 亚洲/加尔各答
+            value: Asia/Kolkata
+          - icon: null
+            label:
+              en_US: Asia/Seoul
+              ja_JP: Asia/Seoul
+              pt_BR: Asia/Seoul
+              zh_Hans: 亚洲/首尔
+            value: Asia/Seoul
+          - icon: null
+            label:
+              en_US: Asia/Singapore
+              ja_JP: Asia/Singapore
+              pt_BR: Asia/Singapore
+              zh_Hans: 亚洲/新加坡
+            value: Asia/Singapore
+          - icon: null
+            label:
+              en_US: Europe/London
+              ja_JP: Europe/London
+              pt_BR: Europe/London
+              zh_Hans: 欧洲/伦敦
+            value: Europe/London
+          - icon: null
+            label:
+              en_US: Europe/Berlin
+              ja_JP: Europe/Berlin
+              pt_BR: Europe/Berlin
+              zh_Hans: 欧洲/柏林
+            value: Europe/Berlin
+          - icon: null
+            label:
+              en_US: Europe/Moscow
+              ja_JP: Europe/Moscow
+              pt_BR: Europe/Moscow
+              zh_Hans: 欧洲/莫斯科
+            value: Europe/Moscow
+          - icon: null
+            label:
+              en_US: Australia/Sydney
+              ja_JP: Australia/Sydney
+              pt_BR: Australia/Sydney
+              zh_Hans: 澳大利亚/悉尼
+            value: Australia/Sydney
+          - icon: null
+            label:
+              en_US: Pacific/Auckland
+              ja_JP: Pacific/Auckland
+              pt_BR: Pacific/Auckland
+              zh_Hans: 太平洋/奥克兰
+            value: Pacific/Auckland
+          - icon: null
+            label:
+              en_US: Africa/Cairo
+              ja_JP: Africa/Cairo
+              pt_BR: Africa/Cairo
+              zh_Hans: 非洲/开罗
+            value: Africa/Cairo
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          format: ''
+          timezone: ''
+        plugin_id: null
+        plugin_unique_identifier: ''
+        provider_icon: /console/api/workspaces/current/tool-provider/builtin/time/icon
+        provider_id: time
+        provider_name: time
+        provider_type: builtin
+        selected: false
+        title: 文件名-时间戳
+        tool_configurations:
+          format:
+            type: mixed
+            value: '%Y-%m-%d %H:%M:%S'
+          timezone:
+            type: constant
+            value: Asia/Shanghai
+        tool_description: 一个用于获取当前时间的工具。
+        tool_label: 获取当前时间
+        tool_name: current_time
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 113
+      id: '17675189703250'
+      position:
+        x: 1705.9356120454377
+        y: 172.71343545954778
+      positionAbsolute:
+        x: 1705.9356120454377
+        y: 172.71343545954778
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: cf25fcf5-f438-490a-a73e-6e966908d81c
+            value: false
+            varType: boolean
+            variable_selector:
+            - '1767011651809'
+            - later
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支 -是否开启追问
+        type: if-else
+      height: 123
+      id: '1767519443889'
+      position:
+        x: 238.7984848449696
+        y: 1050.8994785983593
+      positionAbsolute:
+        x: 238.7984848449696
+        y: 1050.8994785983593
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 6cb6b7aa-1274-45ba-ab07-926afeab5fb7
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - text
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 历史用例检查
+        type: if-else
+      height: 123
+      id: '1767520084686'
+      position:
+        x: 696.9246027024328
+        y: 1083.9333433653674
+      positionAbsolute:
+        x: 696.9246027024328
+        y: 1083.9333433653674
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: 当前会话历史不存在已生成测试用例，请关闭【追问模式】并重试
+        selected: false
+        title: 兜底回复
+        type: answer
+        variables: []
+      height: 115
+      id: '1767520197404'
+      position:
+        x: 1006.0565615143112
+        y: 1386.4644576597082
+      positionAbsolute:
+        x: 1006.0565615143112
+        y: 1386.4644576597082
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 将生成的makedown存到会话变量中用于后续追问
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1767108314459'
+          - text
+          variable_selector:
+          - conversation
+          - text
+          write_mode: over-write
+        selected: false
+        title: 存储测试用例
+        type: assigner
+        version: '2'
+      height: 127
+      id: '1767521606176'
+      position:
+        x: 1741.1448419574654
+        y: -241.49605983845663
+      positionAbsolute:
+        x: 1741.1448419574654
+        y: -241.49605983845663
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        classes:
+        - id: '1'
+          name: '{{#sys.query#}}内容主要与【测试用例生成或测试分析】相关，包括但不限于：
+
+
+            - 明确要求生成、补充、修改、优化测试用例
+
+            - 要求进行测试点分析、测试场景拆分、测试覆盖分析
+
+            - 讨论如何测试某个功能、接口或业务流程
+
+            - 涉及功能测试、接口测试、业务流程测试、场景测试
+
+            - 涉及测试设计方法，如边界值分析、异常场景、等价类、判定表、状态流转等
+
+            - 用户的核心目标是“如何测试”或“测试是否完整”
+
+
+            只要用户的主要意图是进行测试设计或产出测试内容，即使未明确提到“测试用例”四个字，也应归入本分类。
+
+            '
+        - id: '2'
+          name: '{{#sys.query#}}内容不以【测试用例生成或测试分析】为主要目的，包括但不限于：
+
+
+            - 开发实现、代码编写、技术方案或框架使用问题
+
+            - 系统架构、原理解释、概念性问题
+
+            - 工具或平台使用问题（如 Dify、IDE、部署、配置等）
+
+            - 产品或需求层面的讨论，而非如何进行测试
+
+            - 泛测试知识说明，但未要求设计或生成测试用例或测试分析内容
+
+
+            如果用户的目标不是产出或完善测试内容，应归入本分类。
+
+            当意图无法明确判断时，默认归入本分类。
+
+            '
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: 附带文件-测试相关度区分
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 181
+      id: '17675267222260'
+      position:
+        x: 558.9605920941995
+        y: 330.99834424645945
+      positionAbsolute:
+        x: 558.9605920941995
+        y: 330.99834424645945
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 将生成的makedown存到会话变量中用于后续追问
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17671086095540'
+          - text
+          variable_selector:
+          - conversation
+          - text
+          write_mode: over-write
+        selected: false
+        title: 存储测试用例
+        type: assigner
+        version: '2'
+      height: 127
+      id: '17675270153750'
+      position:
+        x: 1430.229707257598
+        y: 298.5852777362633
+      positionAbsolute:
+        x: 1430.229707257598
+        y: 298.5852777362633
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - conversation
+          - text
+        model:
+          completion_params:
+            max_tokens: 8192
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: f3f20601-4f49-4033-b28a-3cf06876a853
+          role: system
+          text: '你是一名资深测试工程师。
+
+
+            以下是【已经生成的测试用例】：
+
+            {{#conversation.text#}}
+
+            现在用户基于上述测试用例提出了新的追问：
+
+            {{#sys.query#}}
+
+            请严格遵循以下规则进行回答：
+
+            1. 必须基于已有测试用例进行分析、补充或修改
+
+            2. 不要重新生成或重写完整的一套测试用例
+
+            3. 如果是补充测试用例，请在对应用例的备注栏明确标注【新增】，并说明补充原因
+
+            4. 如果是修改已有测试用例，请在备注栏明确指出被修改的用例编号或描述，并说明修改点
+
+            5. 如果是分析或评估类问题，请引用相关测试用例编号或关键描述作为依据
+
+            #注意事项
+
+            每个步骤之间换行\n输出
+
+            特别注意：每行用例内容都必须完整，不准出现个别用例表头下的内容为空
+
+            优先级格式：P0、P1、P2、P3
+
+            # 输出
+
+            将表格类型的测试用例，转化为表格类型的markdown，不要包含 "markdown\n 等语言标签，只输出标准的markdown表格。
+
+            '
+        selected: false
+        title: 追问模式-测试用例优化
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1767528198066'
+      position:
+        x: 1032.3080265784777
+        y: 814.1449567518421
+      positionAbsolute:
+        x: 1032.3080265784777
+        y: 814.1449567518421
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1767528198066'
+          - text
+          variable_selector:
+          - conversation
+          - text
+          write_mode: over-write
+        selected: false
+        title: 覆盖原测试用例变量
+        type: assigner
+        version: '2'
+      height: 83
+      id: '1767528530129'
+      position:
+        x: 1333.3080265784777
+        y: 1114.4475267010666
+      positionAbsolute:
+        x: 1333.3080265784777
+        y: 1114.4475267010666
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: '%Y-%m-%d %H:%M:%S'
+          form: form
+          human_description:
+            en_US: Time format in strftime standard.
+            ja_JP: Time format in strftime standard.
+            pt_BR: Time format in strftime standard.
+            zh_Hans: strftime 标准的时间格式。
+          label:
+            en_US: Format
+            ja_JP: Format
+            pt_BR: Format
+            zh_Hans: 格式
+          llm_description: null
+          max: null
+          min: null
+          name: format
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: UTC
+          form: form
+          human_description:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          label:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          llm_description: null
+          max: null
+          min: null
+          name: timezone
+          options:
+          - icon: null
+            label:
+              en_US: UTC
+              ja_JP: UTC
+              pt_BR: UTC
+              zh_Hans: UTC
+            value: UTC
+          - icon: null
+            label:
+              en_US: America/New_York
+              ja_JP: America/New_York
+              pt_BR: America/New_York
+              zh_Hans: 美洲/纽约
+            value: America/New_York
+          - icon: null
+            label:
+              en_US: America/Los_Angeles
+              ja_JP: America/Los_Angeles
+              pt_BR: America/Los_Angeles
+              zh_Hans: 美洲/洛杉矶
+            value: America/Los_Angeles
+          - icon: null
+            label:
+              en_US: America/Chicago
+              ja_JP: America/Chicago
+              pt_BR: America/Chicago
+              zh_Hans: 美洲/芝加哥
+            value: America/Chicago
+          - icon: null
+            label:
+              en_US: America/Sao_Paulo
+              ja_JP: America/Sao_Paulo
+              pt_BR: América/São Paulo
+              zh_Hans: 美洲/圣保罗
+            value: America/Sao_Paulo
+          - icon: null
+            label:
+              en_US: Asia/Shanghai
+              ja_JP: Asia/Shanghai
+              pt_BR: Asia/Shanghai
+              zh_Hans: 亚洲/上海
+            value: Asia/Shanghai
+          - icon: null
+            label:
+              en_US: Asia/Ho_Chi_Minh
+              ja_JP: Asia/Ho_Chi_Minh
+              pt_BR: Ásia/Ho Chi Minh
+              zh_Hans: 亚洲/胡志明市
+            value: Asia/Ho_Chi_Minh
+          - icon: null
+            label:
+              en_US: Asia/Tokyo
+              ja_JP: Asia/Tokyo
+              pt_BR: Asia/Tokyo
+              zh_Hans: 亚洲/东京
+            value: Asia/Tokyo
+          - icon: null
+            label:
+              en_US: Asia/Dubai
+              ja_JP: Asia/Dubai
+              pt_BR: Asia/Dubai
+              zh_Hans: 亚洲/迪拜
+            value: Asia/Dubai
+          - icon: null
+            label:
+              en_US: Asia/Kolkata
+              ja_JP: Asia/Kolkata
+              pt_BR: Asia/Kolkata
+              zh_Hans: 亚洲/加尔各答
+            value: Asia/Kolkata
+          - icon: null
+            label:
+              en_US: Asia/Seoul
+              ja_JP: Asia/Seoul
+              pt_BR: Asia/Seoul
+              zh_Hans: 亚洲/首尔
+            value: Asia/Seoul
+          - icon: null
+            label:
+              en_US: Asia/Singapore
+              ja_JP: Asia/Singapore
+              pt_BR: Asia/Singapore
+              zh_Hans: 亚洲/新加坡
+            value: Asia/Singapore
+          - icon: null
+            label:
+              en_US: Europe/London
+              ja_JP: Europe/London
+              pt_BR: Europe/London
+              zh_Hans: 欧洲/伦敦
+            value: Europe/London
+          - icon: null
+            label:
+              en_US: Europe/Berlin
+              ja_JP: Europe/Berlin
+              pt_BR: Europe/Berlin
+              zh_Hans: 欧洲/柏林
+            value: Europe/Berlin
+          - icon: null
+            label:
+              en_US: Europe/Moscow
+              ja_JP: Europe/Moscow
+              pt_BR: Europe/Moscow
+              zh_Hans: 欧洲/莫斯科
+            value: Europe/Moscow
+          - icon: null
+            label:
+              en_US: Australia/Sydney
+              ja_JP: Australia/Sydney
+              pt_BR: Australia/Sydney
+              zh_Hans: 澳大利亚/悉尼
+            value: Australia/Sydney
+          - icon: null
+            label:
+              en_US: Pacific/Auckland
+              ja_JP: Pacific/Auckland
+              pt_BR: Pacific/Auckland
+              zh_Hans: 太平洋/奥克兰
+            value: Pacific/Auckland
+          - icon: null
+            label:
+              en_US: Africa/Cairo
+              ja_JP: Africa/Cairo
+              pt_BR: Africa/Cairo
+              zh_Hans: 非洲/开罗
+            value: Africa/Cairo
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          format: ''
+          timezone: ''
+        plugin_id: null
+        plugin_unique_identifier: ''
+        provider_icon: /console/api/workspaces/current/tool-provider/builtin/time/icon
+        provider_id: time
+        provider_name: time
+        provider_type: builtin
+        selected: false
+        title: 文件名-时间戳
+        tool_configurations:
+          format:
+            type: mixed
+            value: '%Y-%m-%d %H:%M:%S'
+          timezone:
+            type: constant
+            value: Asia/Shanghai
+        tool_description: 一个用于获取当前时间的工具。
+        tool_label: 获取当前时间
+        tool_name: current_time
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 113
+      id: '17675287269880'
+      position:
+        x: 1571.2192569298898
+        y: 731.41643609875
+      positionAbsolute:
+        x: 1571.2192569298898
+        y: 731.41643609875
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 输出Execel格式的测试用例
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Input text of single or multiple Markdown tables, with worksheets
+              supported. All the heading texts (eg. #, ##) will be used as worksheet
+              names in order.'
+            ja_JP: 'Input text of single or multiple Markdown tables, with worksheets
+              supported. All the heading texts (eg. #, ##) will be used as worksheet
+              names in order.'
+            pt_BR: 'Input text of single or multiple Markdown tables, with worksheets
+              supported. All the heading texts (eg. #, ##) will be used as worksheet
+              names in order.'
+            zh_Hans: '单个或多个 Markdown 表格的文本输入，支持工作表。所有标题文本（例如 #, ##）将依次用作工作表名称。'
+          label:
+            en_US: Markdown table text
+            ja_JP: Markdown table text
+            pt_BR: Markdown table text
+            zh_Hans: Markdown 表格文本
+          llm_description: ''
+          max: null
+          min: null
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 'true'
+          form: form
+          human_description:
+            en_US: Convert cell values into text type to void decimal precision loss
+              in display
+            ja_JP: Convert cell values into text type to void decimal precision loss
+              in display
+            pt_BR: Convert cell values into text type to void decimal precision loss
+              in display
+            zh_Hans: 转换单元格值为文本类型，避免显示时的小数精度丢失
+          label:
+            en_US: Enforce text type
+            ja_JP: Enforce text type
+            pt_BR: Enforce text type
+            zh_Hans: 强制单元格值为文本类型
+          llm_description: Whether to convert cell values into string type, default
+            to "true"
+          max: null
+          min: null
+          name: force_text_value
+          options:
+          - icon: ''
+            label:
+              en_US: 'Yes'
+              ja_JP: 'Yes'
+              pt_BR: 'Yes'
+              zh_Hans: 是
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: 'No'
+              ja_JP: 'No'
+              pt_BR: 'No'
+              zh_Hans: 否
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional custom output file name, and the filename suffix is not
+              required.
+            ja_JP: Optional custom output file name, and the filename suffix is not
+              required.
+            pt_BR: Optional custom output file name, and the filename suffix is not
+              required.
+            zh_Hans: 可选的自定义输出文件名，后缀名无需指定
+          label:
+            en_US: Output Filename
+            ja_JP: Output Filename
+            pt_BR: Output Filename
+            zh_Hans: 输出文件名
+          llm_description: ''
+          max: null
+          min: null
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          force_text_value: ''
+          md_text: ''
+          output_filename: ''
+        plugin_id: bowenliang123/md_exporter
+        plugin_unique_identifier: bowenliang123/md_exporter:2.2.0@9f39c2c2c1cd09180e2cc053090adc9886019483f502727467f136712b8b9639
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=af5a7a26-cc97-49bf-860c-f491d3074b2a&filename=f0bad95cda1671b4e49f0e05df6122ef9ec5d554e138f128795d11d3806c00ef.svg
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_type: builtin
+        selected: false
+        title: Markdown 转 XLSX 文件 (2)
+        tool_configurations:
+          force_text_value:
+            type: constant
+            value: 'true'
+        tool_description: 将 Markdown 表格转换为 XLSX 文件的工具
+        tool_label: Markdown 转 XLSX 文件
+        tool_name: md_to_xlsx
+        tool_node_version: '2'
+        tool_parameters:
+          md_text:
+            type: mixed
+            value: '{{#1767528198066.text#}}'
+          output_filename:
+            type: mixed
+            value: '{{#17675287269880.text#}}测试用例-优化'
+        type: tool
+      height: 115
+      id: '17675287339590'
+      position:
+        x: 1827.7808281945718
+        y: 1089.014846606617
+      positionAbsolute:
+        x: 1827.7808281945718
+        y: 1089.014846606617
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: 生成内容仅供参考和辅助，请以实际需求为准。如针对生成结果有疑虑则请在【新对话设置】中开启追问模式{{#17675287339590.files#}}
+        desc: ''
+        selected: false
+        title: 回复内容＋用例
+        type: answer
+        variables: []
+      height: 149
+      id: '17675287714060'
+      position:
+        x: 2193.338401873875
+        y: 790.0777341455423
+      positionAbsolute:
+        x: 2193.338401873875
+        y: 790.0777341455423
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    viewport:
+      x: -1118.252234228492
+      y: 665.8385903740565
+      zoom: 0.5997327680302635
+  rag_pipeline_variables: []
