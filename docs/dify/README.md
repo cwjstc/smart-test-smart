@@ -52,7 +52,17 @@
 
 ### 3. 获取嵌入 token
 
-在 Dify 应用中进入 **发布 → 嵌入网站**，复制嵌入代码里的 `token`。
+在 Dify 应用中进入 **发布 → 嵌入网站**，复制嵌入代码里的 `token`；也可以直接使用 Web App 地址 `https://udify.app/chat/<code>` 中的 `<code>`。
+
+这里有两个容易混淆的凭据，不能混用：
+
+| 凭据 | 形态 | 用途 |
+|---|---|---|
+| 嵌入 token | `token` 字段，或 `/chat/<code>` 中的 code | 前端聊天窗口，可公开 |
+| API 密钥 | `app-...` | 服务端调用 `https://api.dify.ai/v1`，**绝不能放进前端** |
+
+- `VITE_DIFY_BASE_URL` 填 Web App 地址：Dify Cloud 是 `https://udify.app`，不是 `https://api.dify.ai/v1`。
+- `VITE_DIFY_TOKEN` 填嵌入 token / Web App code，不是 `app-...` 的 API 密钥。
 
 ### 4. 配置并启动
 
@@ -82,6 +92,7 @@ docker compose build frontend && docker compose up -d frontend
 | 登录后没有助手按钮 | `VITE_DIFY_TOKEN` 为空，或前端未重新构建 |
 | 按钮出现但窗口打不开 | 浏览器无法访问 `VITE_DIFY_BASE_URL`，检查地址、端口和防火墙 |
 | 控制台报 CORS / 跨域 | 在 Dify 侧确认允许前端来源，或让两者同域部署 |
+| 聊天窗口返回 401 | `VITE_DIFY_TOKEN` 用了 API 密钥而不是嵌入 token，或 token 属于另一个 Dify 实例 |
 | 修改 `.env` 后无变化 | Vite 变量在构建期注入，需要重新 `docker compose build frontend` |
 | 导出文件是 `.ifpkg` | Dify 1.18+ 的默认应用包格式；改选 YAML 导出，或解压后取 `app.yaml` |
 

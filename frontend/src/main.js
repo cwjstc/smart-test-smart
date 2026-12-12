@@ -54,6 +54,8 @@ const loadDifyScript = (force = false) => {
   window.difyChatbotConfig = {
     token: DIFY_TOKEN,
     baseUrl: DIFY_BASE_URL,
+    // 脚本由本文件动态注入，页面 load 事件已经结束，需让 embed 立即初始化
+    dynamicScript: true,
     title: '智测助手',
     inputs: {},
     systemVariables: {},
