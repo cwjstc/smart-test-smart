@@ -134,6 +134,15 @@ smart-test-cloud/
 - 基础地址：`http://localhost:8089/api`
 - 认证方式：登录获取 token，请求头传 `Authorization: Bearer <token>` 或 `X-Token`
 
+## 前端体积
+
+Element Plus 按需引入 + 路由懒加载后：
+
+| 指标 | 优化前 | 优化后 |
+|---|---|---|
+| 最大 JS chunk | 1,259 KB | 131 KB |
+| 初始 CSS | 410 KB | 53 KB |
+
 ## 测试与 CI
 
 ```bash

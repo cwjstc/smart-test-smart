@@ -1,12 +1,13 @@
 ﻿import { createRouter, createWebHistory } from 'vue-router'
-import Layout from '../views/Layout.vue'
-import Home from '../views/Home.vue'
-import Login from '../views/Login.vue'
-import CaseLibrary from '../views/CaseLibrary.vue'
-import CaseDetail from '../views/CaseDetail.vue'
-import PlanList from '../views/PlanList.vue'
-import PlanDetail from '../views/PlanDetail.vue'
-import UserManage from '../views/UserManage.vue'
+
+const Layout = () => import('../views/Layout.vue')
+const Home = () => import('../views/Home.vue')
+const Login = () => import('../views/Login.vue')
+const CaseLibrary = () => import('../views/CaseLibrary.vue')
+const CaseDetail = () => import('../views/CaseDetail.vue')
+const PlanList = () => import('../views/PlanList.vue')
+const PlanDetail = () => import('../views/PlanDetail.vue')
+const UserManage = () => import('../views/UserManage.vue')
 
 const routes = [
   { path: '/login', component: Login },

@@ -1,6 +1,8 @@
 import { createApp } from 'vue'
-import ElementPlus from 'element-plus'
-import 'element-plus/dist/index.css'
+// Element Plus 组件与样式由 unplugin-vue-components 按需引入；
+// ElMessage / ElMessageBox 是函数式调用，需要手动引入对应样式
+import 'element-plus/es/components/message/style/css'
+import 'element-plus/es/components/message-box/style/css'
 import App from './App.vue'
 import router from './router'
 import './style.css'
@@ -8,7 +10,6 @@ import './style.css'
 const app = createApp(App)
 
 app.use(router)
-app.use(ElementPlus)
 
 let difyScriptPromise = null
 let difyPrewarmDone = false
