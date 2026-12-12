@@ -123,3 +123,5 @@ cd frontend
 npm install
 npm run dev        # http://localhost:8096，已代理 /api 到 8089
 ```
+
+> `8096` 是 Vite 开发服务器端口；Docker 部署请访问 `http://localhost:8080`。

@@ -20,7 +20,7 @@
 
 ---
 
-## 1) Auth 登录
+## 1) Auth 认证
 ### 1.1 登录
 - Method + Path: `POST /api/auth/login`
 - Header：无需 token
@@ -34,6 +34,22 @@
 - 失败示例：
 ```json
 { "code": -1, "message": "用户名或密码错误", "data": null }
+```
+
+### 1.2 自助注册
+- Method + Path: `POST /api/auth/register`
+- Header：无需 token
+- Body JSON Schema：
+  - `username` string（必填，3-64 位字母/数字/下划线，唯一）
+  - `password` string（必填，6-64 位）
+  - `name` string（可选，最长 64 位；为空时默认使用账号）
+- Response 示例（注册成功直接返回登录 token）：
+```json
+{ "code": 0, "message": "OK", "data": { "token": "abc123", "id": 3, "name": "新用户" } }
+```
+- 失败示例：
+```json
+{ "code": -1, "message": "账号已存在，请直接登录", "data": null }
 ```
 
 ---

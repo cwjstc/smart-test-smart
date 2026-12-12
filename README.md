@@ -21,9 +21,10 @@
 | 用例管理 | 目录树组织、多条件筛选、新建/编辑/删除、批量删除、批量移动、用例评论 |
 | 测试计划 | 计划增删改查、用例批量加入、执行人与执行状态管理、通过率统计 |
 | 导入导出 | Excel / XMind 双向支持，可按目录或根目录导入，导出可按目录过滤 |
+| 账号与登录 | 账号密码登录、自助注册（注册后自动登录）、登录态校验 |
 | 员工管理 | 账号增删改、密码重置、启用/禁用、负责人与执行人下拉选择 |
 | AI 助手 | 登录后加载 Dify 聊天入口，支持拖拽定位，未配置时自动隐藏 |
-| 工程化 | Docker Compose 一键启动、GitHub Actions CI、15 个后端单元/接口测试、密钥环境变量化 |
+| 工程化 | Docker Compose 一键启动、GitHub Actions CI、20 个后端单元/接口测试、密钥环境变量化 |
 
 ## 系统架构
 
@@ -41,6 +42,16 @@ flowchart LR
 - AI：Dify 独立部署，前端通过嵌入脚本接入，token 由环境变量注入
 
 ## 快速开始
+
+### 端口说明
+
+| 启动方式 | 前端地址 | 说明 |
+|---|---|---|
+| Docker Compose | <http://localhost:8080> | nginx 容器，日常演示/部署用这个 |
+| 本地 `npm run dev` | <http://localhost:8096> | Vite 开发服务器，支持热更新 |
+| 本地后端 | <http://localhost:8089/api> | Spring Boot API |
+
+`8096` 只用于本地开发，`8080` 才是 Docker 部署后的访问端口，两者不要混淆。
 
 ### Docker 一键启动（推荐）
 
@@ -94,17 +105,21 @@ npm run dev        # http://localhost:8096，已代理 /api 到 8089
 
 > 截图中的「智测助手」悬浮入口需要配置 `VITE_DIFY_TOKEN` 后才会显示。
 
-| 登录 | 用例库 |
+| 登录 | 注册 |
 |---|---|
-| ![登录](docs/screenshots/login.png) | ![用例库](docs/screenshots/cases.png) |
+| ![登录](docs/screenshots/login.png) | ![注册](docs/screenshots/register.png) |
 
-| 用例详情 | 测试计划 |
+| 用例库 | 用例详情 |
 |---|---|
-| ![用例详情](docs/screenshots/case-detail.png) | ![测试计划](docs/screenshots/plans.png) |
+| ![用例库](docs/screenshots/cases.png) | ![用例详情](docs/screenshots/case-detail.png) |
 
-| 计划详情 | 员工管理 |
+| 测试计划 | 计划详情 |
 |---|---|
-| ![计划详情](docs/screenshots/plan-detail.png) | ![员工管理](docs/screenshots/users.png) |
+| ![测试计划](docs/screenshots/plans.png) | ![计划详情](docs/screenshots/plan-detail.png) |
+
+| 员工管理 | |
+|---|---|
+| ![员工管理](docs/screenshots/users.png) | |
 
 ## 目录结构
 
@@ -146,7 +161,7 @@ Element Plus 按需引入 + 路由懒加载后：
 ## 测试与 CI
 
 ```bash
-cd backend && mvn test      # 15 个测试
+cd backend && mvn test      # 20 个测试
 cd frontend && npm run build
 ```
 
