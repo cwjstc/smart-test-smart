@@ -1,0 +1,442 @@
+/*
+ * 黑夜模式补丁
+ * 组件内的 scoped 样式会晚于全局 style.css 加载，且常带写死的浅色背景；
+ * 这里用 html.theme-dark 提高优先级并集中覆盖，避免逐个组件改散落的白底。
+ */
+
+/* ---------- 顶栏与用户区 ---------- */
+html.theme-dark .app-shell {
+  background: #0b1016 !important;
+}
+
+html.theme-dark .app-header {
+  background: #111827 !important;
+  border-bottom-color: #1f2937 !important;
+}
+
+html.theme-dark .metric-chip {
+  background: #1f2a3a !important;
+  color: #93c5fd !important;
+}
+
+html.theme-dark .sync-chip {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .user-chip {
+  background: #1f2a3a !important;
+  color: #c7d2fe !important;
+}
+
+html.theme-dark .user-sub {
+  color: #93c5fd !important;
+}
+
+html.theme-dark .quick-btn {
+  border-color: #1f2937 !important;
+}
+
+/* ---------- 首页 ---------- */
+html.theme-dark .summary-card {
+  background: #0f172a !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.theme-dark .card-label {
+  color: #cbd5f5 !important;
+}
+
+html.theme-dark .card-value {
+  color: #f8fafc !important;
+}
+
+html.theme-dark .card-sub {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .metric-card {
+  background: #0f172a !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .metric-name {
+  color: #cbd5f5 !important;
+}
+
+html.theme-dark .metric-value {
+  color: #f8fafc !important;
+}
+
+html.theme-dark .metric-percent {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .status-stack,
+html.theme-dark .status-bar-lg {
+  background: #1f2937 !important;
+}
+
+html.theme-dark .line-axis {
+  color: #64748b !important;
+}
+
+html.theme-dark .donut-total {
+  color: #f8fafc !important;
+}
+
+html.theme-dark .donut-label,
+html.theme-dark .legend-item {
+  color: #cbd5f5 !important;
+}
+
+html.theme-dark .legend-value {
+  color: #f8fafc !important;
+}
+
+/* ---------- 用例库 ---------- */
+html.theme-dark .case-tree,
+html.theme-dark .case-table {
+  background: #111827 !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark .preview-table,
+html.theme-dark .preview-block {
+  background: #0f172a !important;
+}
+
+html.theme-dark .preview-cell,
+html.theme-dark .xmind-preview-image {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .preview-item {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .preview-meta {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .preview-author {
+  color: #cbd5f5 !important;
+}
+
+html.theme-dark .preview-content {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .batch-actions .batch-btn {
+  background: #0f172a !important;
+  border-color: #1f2937 !important;
+  color: #cbd5f5 !important;
+}
+
+html.theme-dark .batch-actions .batch-btn.is-danger {
+  background: #2a1215 !important;
+  border-color: #7f1d1d !important;
+  color: #fca5a5 !important;
+}
+
+html.theme-dark .batch-actions .batch-btn.is-link-plan {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+  color: #93c5fd !important;
+}
+
+html.theme-dark .action-bar .action-export .el-button--default {
+  background: #0f172a !important;
+  border-color: #1f2937 !important;
+  color: #e5e7eb !important;
+}
+
+/* ---------- 用例详情 ---------- */
+html.theme-dark .section-body {
+  background: #0f172a !important;
+  border: 1px solid #1f2937 !important;
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .section-title,
+html.theme-dark .clamp-text {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .case-desc .el-descriptions__label {
+  color: #cbd5f5 !important;
+}
+
+html.theme-dark .case-desc .el-descriptions__content,
+html.theme-dark .case-desc .el-descriptions__content .ellipsis {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .el-descriptions__cell {
+  background: #0f172a !important;
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .comment-entry {
+  background: #0f172a !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .comment-entry-bg {
+  opacity: 0.25 !important;
+}
+
+html.theme-dark .comment-entry-preview {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .comment-entry-form .el-textarea__inner,
+html.theme-dark .comment-form .el-textarea__inner {
+  background: #0f172a !important;
+  color: #e5e7eb !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .comment-entry-title,
+html.theme-dark .comment-entry-user-name,
+html.theme-dark .preview-title,
+html.theme-dark .preview-author,
+html.theme-dark .preview-content,
+html.theme-dark .comment-entry-sub,
+html.theme-dark .comment-entry-user-account,
+html.theme-dark .preview-time,
+html.theme-dark .preview-empty {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .rect-tooltip {
+  background: #111827 !important;
+  color: #e5e7eb !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .rect-tooltip-content {
+  color: #e5e7eb !important;
+}
+
+/* ---------- 计划详情 ---------- */
+html.theme-dark .stat-item,
+html.theme-dark .summary-card,
+html.theme-dark .summary-owners,
+html.theme-dark .summary-time-item,
+html.theme-dark .summary-project {
+  background: #0f172a !important;
+  border-color: #1f2937 !important;
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .summary-label {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .summary-value,
+html.theme-dark .summary-name {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .summary-chip {
+  background: #111827 !important;
+  color: #cbd5f5 !important;
+}
+
+html.theme-dark .plan-cases {
+  background: #111827 !important;
+}
+
+html.theme-dark .plan-cases .el-table__body-wrapper,
+html.theme-dark .plan-cases .el-table__empty-block {
+  background: #111827 !important;
+}
+
+html.theme-dark .stat-pass {
+  background: #052e16 !important;
+  color: #86efac !important;
+}
+
+html.theme-dark .stat-fail {
+  background: #2a1215 !important;
+  color: #fca5a5 !important;
+}
+
+html.theme-dark .stat-blocked {
+  background: #2a1f0a !important;
+  color: #fcd34d !important;
+}
+
+html.theme-dark .stat-untested {
+  background: #111827 !important;
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .case-progress-label,
+html.theme-dark .case-progress-value {
+  color: #94a3b8 !important;
+}
+
+/* ---------- 输入控件：夜间模式下保证边框可见 ---------- */
+html.theme-dark .el-input__wrapper,
+html.theme-dark .el-select__wrapper {
+  background: #111827 !important;
+  box-shadow: 0 0 0 1px #334155 inset !important;
+}
+
+html.theme-dark .el-textarea__inner {
+  background: #111827 !important;
+  border: 1px solid #334155 !important;
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .el-input__inner::placeholder,
+html.theme-dark .el-textarea__inner::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* ---------- 弹窗与抽屉 ---------- */
+html.theme-dark .el-dialog__header {
+  background: #111827 !important;
+  border-bottom: 1px solid #1f2937 !important;
+}
+
+html.theme-dark .el-dialog__title,
+html.theme-dark .el-dialog__header [class*="dialog-title"] {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .el-dialog__header [class*="subtitle"] {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .el-dialog__headerbtn .el-dialog__close {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .case-dialog-title,
+html.theme-dark .case-dialog-subtitle,
+html.theme-dark .folder-dialog-title,
+html.theme-dark .folder-dialog-subtitle,
+html.theme-dark .panel-dialog-title,
+html.theme-dark .panel-dialog-subtitle,
+html.theme-dark .contact-title,
+html.theme-dark .contact-value {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .contact-subtitle,
+html.theme-dark .contact-label {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .contact-card {
+  background: #0f172a !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .contact-copy {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+  color: #93c5fd !important;
+}
+
+html.theme-dark .comment-drawer .el-drawer__body,
+html.theme-dark .comment-panel {
+  background: #0b1016 !important;
+}
+
+html.theme-dark .comment-drawer .el-drawer__header {
+  background: #111827 !important;
+  border-bottom-color: #1f2937 !important;
+}
+
+/* ---------- 通知面板 ---------- */
+html.theme-dark .notify-title {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .notify-count {
+  background: #111827 !important;
+  color: #c7d2fe !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .notify-item {
+  background: #0f172a !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .notify-item:hover {
+  background: #1f2937 !important;
+  border-color: #334155 !important;
+}
+
+html.theme-dark .notify-name,
+html.theme-dark .notify-author {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .notify-comment,
+html.theme-dark .notify-meta {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .notify-popper .el-empty__image {
+  opacity: 0.15 !important;
+}
+
+html.theme-dark .notify-popper .el-empty__description {
+  color: #94a3b8 !important;
+}
+
+/* ---------- 全局消息与确认框 ---------- */
+html.theme-dark .el-message {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .el-message .el-message__content {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .el-message--success {
+  background: #052e16 !important;
+  border-color: #166534 !important;
+}
+
+html.theme-dark .el-message-box {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+}
+
+html.theme-dark .el-message-box__title,
+html.theme-dark .el-message-box__message {
+  color: #e5e7eb !important;
+}
+
+/* ---------- 登录页 ---------- */
+html.theme-dark .login-page {
+  background: radial-gradient(circle at top, #111827 0%, #0b1016 55%, #070b12 100%) !important;
+}
+
+html.theme-dark .login-card {
+  background: #0f172a !important;
+  border-color: #1f2937 !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.theme-dark .login-title,
+html.theme-dark .brand-name {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .brand-sub,
+html.theme-dark .login-switch {
+  color: #94a3b8 !important;
+}

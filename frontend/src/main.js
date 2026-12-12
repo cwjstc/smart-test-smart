@@ -6,6 +6,12 @@ import 'element-plus/es/components/message-box/style/css'
 import App from './App.vue'
 import router from './router'
 import './style.css'
+import './dark-mode.css'
+
+// 登录页不在 Layout 内，需要在应用启动时就恢复已保存的夜间主题
+if (localStorage.getItem('theme') === 'dark') {
+  document.documentElement.classList.add('theme-dark')
+}
 
 const app = createApp(App)
 
