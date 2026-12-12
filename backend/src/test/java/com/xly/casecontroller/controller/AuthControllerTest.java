@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -55,5 +56,32 @@ class AuthControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(-1))
                 .andExpect(jsonPath("$.message").value("用户名或密码错误"));
+    }
+
+    @Test
+    void register_shouldReturnToken_whenRequestValid() throws Exception {
+        when(authService.register(any()))
+                .thenReturn(new AuthLoginResponse("token-2", 2L, "新用户"));
+
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"new_user\",\"password\":\"secret123\",\"name\":\"新用户\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data.token").value("token-2"))
+                .andExpect(jsonPath("$.data.name").value("新用户"));
+    }
+
+    @Test
+    void register_shouldReturnBusinessError_whenUsernameExists() throws Exception {
+        when(authService.register(any()))
+                .thenThrow(new IllegalArgumentException("账号已存在，请直接登录"));
+
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"zyd\",\"password\":\"secret123\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(-1))
+                .andExpect(jsonPath("$.message").value("账号已存在，请直接登录"));
     }
 }

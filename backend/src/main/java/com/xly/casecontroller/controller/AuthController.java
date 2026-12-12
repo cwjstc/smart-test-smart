@@ -3,6 +3,7 @@ package com.xly.casecontroller.controller;
 import com.xly.casecontroller.common.ApiResponse;
 import com.xly.casecontroller.dto.AuthLoginRequest;
 import com.xly.casecontroller.dto.AuthLoginResponse;
+import com.xly.casecontroller.dto.AuthRegisterRequest;
 import com.xly.casecontroller.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,5 +37,13 @@ public class AuthController {
             return ApiResponse.error("用户名或密码错误");
         }
         return ApiResponse.success(response);
+    }
+
+    /**
+     * 自助注册接口，注册成功后直接返回 token。
+     */
+    @PostMapping("/register")
+    public ApiResponse<AuthLoginResponse> register(@Valid @RequestBody AuthRegisterRequest request) {
+        return ApiResponse.success(authService.register(request));
     }
 }
