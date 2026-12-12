@@ -8,48 +8,111 @@
         </div>
       </div>
       <div class="login-card">
-        <div class="login-title">登录</div>
+        <div class="login-title">{{ isRegister ? '注册账号' : '登录' }}</div>
         <el-form
           ref="formRef"
           :model="form"
           :rules="rules"
+          :validate-on-rule-change="false"
           label-position="top"
           @submit.prevent
         >
           <el-form-item label="账号" prop="username">
-            <el-input v-model="form.username" placeholder="请输入账号" />
+            <el-input v-model="form.username" placeholder="3-64 位字母、数字或下划线" />
+          </el-form-item>
+          <el-form-item v-if="isRegister" label="姓名" prop="name">
+            <el-input v-model="form.name" placeholder="用于页面展示，可留空" />
           </el-form-item>
           <el-form-item label="密码" prop="password">
-            <el-input v-model="form.password" type="password" show-password placeholder="请输入密码" />
+            <el-input
+              v-model="form.password"
+              type="password"
+              show-password
+              placeholder="请输入密码"
+            />
           </el-form-item>
-          <el-button type="primary" class="login-btn" :loading="loading" @click="handleLogin">
-            登录
+          <el-form-item v-if="isRegister" label="确认密码" prop="confirmPassword">
+            <el-input
+              v-model="form.confirmPassword"
+              type="password"
+              show-password
+              placeholder="请再次输入密码"
+            />
+          </el-form-item>
+          <el-button type="primary" class="login-btn" :loading="loading" @click="handleSubmit">
+            {{ isRegister ? '注册并登录' : '登录' }}
           </el-button>
         </el-form>
+        <div class="login-switch">
+          <template v-if="isRegister">
+            已有账号？<a @click="switchMode(false)">返回登录</a>
+          </template>
+          <template v-else>
+            还没有账号？<a @click="switchMode(true)">立即注册</a>
+          </template>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { reactive, ref } from 'vue'
+import { computed, nextTick, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { fetchUsersManage, login } from '../api'
+import { fetchUsersManage, login, register } from '../api'
 
 const router = useRouter()
 const formRef = ref(null)
 const loading = ref(false)
+const isRegister = ref(false)
 
 const form = reactive({
   username: '',
-  password: ''
+  password: '',
+  confirmPassword: '',
+  name: ''
 })
 
-const rules = {
-  username: [{ required: true, message: '请输入账号', trigger: 'blur' }],
-  password: [{ required: true, message: '请输入密码', trigger: 'blur' }]
-}
+const rules = computed(() => ({
+  username: [
+    { required: true, message: '请输入账号', trigger: 'blur' },
+    ...(isRegister.value
+      ? [
+          { min: 3, max: 64, message: '账号长度需为 3-64 位', trigger: 'blur' },
+          { pattern: /^[A-Za-z0-9_]+$/, message: '账号只能包含字母、数字或下划线', trigger: 'blur' }
+        ]
+      : [])
+  ],
+  name: isRegister.value
+    ? [{ max: 64, message: '姓名不能超过 64 位', trigger: 'blur' }]
+    : [],
+  password: [
+    { required: true, message: '请输入密码', trigger: 'blur' },
+    ...(isRegister.value
+      ? [{ min: 6, max: 64, message: '密码长度需为 6-64 位', trigger: 'blur' }]
+      : [])
+  ],
+  confirmPassword: isRegister.value
+    ? [
+        { required: true, message: '请再次输入密码', trigger: 'blur' },
+        {
+          validator: (_rule, value, callback) => {
+            if (!value) {
+              callback(new Error('请再次输入密码'))
+              return
+            }
+            if (value !== form.password) {
+              callback(new Error('两次输入的密码不一致'))
+              return
+            }
+            callback()
+          },
+          trigger: 'blur'
+        }
+      ]
+    : []
+}))
 
 const updateRecentAccounts = (account, name) => {
   if (!account) return
@@ -69,15 +132,44 @@ const updateRecentAccounts = (account, name) => {
   localStorage.setItem(key, JSON.stringify(next.slice(0, 5)))
 }
 
-const handleLogin = async () => {
-  await formRef.value.validate()
+const switchMode = (registerMode) => {
+  isRegister.value = registerMode
+  form.password = ''
+  form.confirmPassword = ''
+  nextTick(() => formRef.value?.clearValidate())
+}
+
+const finishLogin = (data) => {
+  localStorage.setItem('token', data.token)
+  localStorage.setItem('userName', data.name || '')
+  localStorage.setItem('userAccount', form.username || '')
+  updateRecentAccounts(form.username || '', data.name || '')
+  sessionStorage.setItem('notifyAutoOpen', '1')
+}
+
+const handleSubmit = async () => {
+  try {
+    await formRef.value.validate()
+  } catch {
+    return
+  }
   loading.value = true
   try {
-    const data = await login(form)
+    if (isRegister.value) {
+      const data = await register({
+        username: form.username.trim(),
+        password: form.password,
+        name: form.name.trim()
+      })
+      finishLogin(data)
+      ElMessage.success('注册成功，已自动登录')
+      router.push('/home')
+      return
+    }
+
+    const data = await login({ username: form.username, password: form.password })
     localStorage.setItem('token', data.token)
-    const userData = data || {}
-    const userStatus = userData.status
-    let disabled = userStatus === 'DISABLED'
+    let disabled = data.status === 'DISABLED'
     if (!disabled) {
       try {
         const users = await fetchUsersManage({ page: 1, size: 10, keyword: form.username })
@@ -85,7 +177,7 @@ const handleLogin = async () => {
         const match = list.find((item) => item.username === form.username)
         if (match?.status === 'DISABLED') disabled = true
       } catch {
-        // ignore status check errors
+        // 状态校验失败不阻断登录，后端仍会校验 token
       }
     }
     if (disabled) {
@@ -93,12 +185,11 @@ const handleLogin = async () => {
       ElMessage.error('账号已被禁用')
       return
     }
-    localStorage.setItem('userName', userData.name || '')
-    localStorage.setItem('userAccount', form.username || '')
-    updateRecentAccounts(form.username || '', userData.name || '')
-    sessionStorage.setItem('notifyAutoOpen', '1')
+    finishLogin(data)
     ElMessage.success('登录成功')
     router.push('/home')
+  } catch {
+    // 错误提示已由 http 拦截器统一展示
   } finally {
     loading.value = false
   }
@@ -174,5 +265,22 @@ const handleLogin = async () => {
 
 .login-btn {
   width: 100%;
+}
+
+.login-switch {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.login-switch a {
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-switch a:hover {
+  text-decoration: underline;
 }
 </style>

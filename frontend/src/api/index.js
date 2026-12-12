@@ -1,6 +1,7 @@
 ﻿import http from './http'
 
 export const login = (payload) => http.post('/auth/login', payload)
+export const register = (payload) => http.post('/auth/register', payload)
 
 export const fetchUsers = (params) => http.get('/users', { params })
 export const fetchUsersManage = (params) => http.get('/users/manage', { params })
